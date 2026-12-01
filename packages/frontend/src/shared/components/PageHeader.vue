@@ -18,8 +18,8 @@ const { title, description } = defineProps<{
     <template #content>
       <div class="flex items-center justify-between gap-4 p-4 min-w-0">
         <div class="space-y-0.5 min-w-0 shrink">
-          <h2 class="text-lg font-semibold leading-tight">{{ title }}</h2>
-          <p class="text-sm text-surface-400">{{ description }}</p>
+          <h2 class="text-heading font-bold">{{ title }}</h2>
+          <p class="text-caption text-fg-muted">{{ description }}</p>
         </div>
         <div
           v-if="$slots.actions"

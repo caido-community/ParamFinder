@@ -15,7 +15,6 @@ import EmptyMessage from "@/shared/components/EmptyMessage.vue";
 defineOptions({ name: "RequestDetails" });
 
 const fullHeightCardPt = {
-  root: { style: "display: flex; flex-direction: column; height: 100%;" },
   body: { class: "flex-1 p-0 flex flex-col min-h-0" },
   content: { class: "flex-1 flex flex-col overflow-hidden min-h-0" },
 };
@@ -36,8 +35,7 @@ watchDebounced(
 
 const editorPanelPt = {
   root: {
-    class: "min-w-0 min-h-0 overflow-hidden flex flex-col",
-    style: "flex-grow: 1;",
+    class: "min-w-0 min-h-0 overflow-hidden flex flex-col grow",
   },
 };
 
@@ -80,11 +78,11 @@ const detailView = computed(() => {
     </EmptyMessage>
     <Splitter
       v-else
-      class="h-full min-h-0 bg-surface-900"
+      class="h-full min-h-0 bg-surface-page"
       :pt="{ root: { class: 'min-h-0 overflow-hidden border-0' } }"
     >
       <SplitterPanel :size="50" :min-size="20" :pt="editorPanelPt">
-        <Card class="h-full" :pt="fullHeightCardPt">
+        <Card class="h-full flex flex-col" :pt="fullHeightCardPt">
           <template #content>
             <HTTPEditor
               :source="{
@@ -101,7 +99,7 @@ const detailView = computed(() => {
         </Card>
       </SplitterPanel>
       <SplitterPanel :size="50" :min-size="20" :pt="editorPanelPt">
-        <Card class="h-full" :pt="fullHeightCardPt">
+        <Card class="h-full flex flex-col" :pt="fullHeightCardPt">
           <template #content>
             <HTTPEditor
               :source="{
@@ -115,13 +113,3 @@ const detailView = computed(() => {
     </Splitter>
   </div>
 </template>
-
-<style scoped>
-:deep(.p-splitter-gutter) {
-  background: var(--p-surface-900);
-}
-
-:deep(.p-splitter-gutter-handle) {
-  background: var(--p-surface-600);
-}
-</style>

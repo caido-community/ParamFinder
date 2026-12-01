@@ -48,19 +48,19 @@ const {
           :key="session.ref.sessionId"
           :data-session-tab-id="session.ref.sessionId"
           draggable="true"
-          class="group flex items-center gap-3 cursor-grab select-none px-3 py-1.5 rounded text-sm transition-all border bg-surface-900 active:cursor-grabbing"
+          class="group flex items-center gap-3 cursor-grab select-none px-3 py-1.5 rounded text-caption transition-all border bg-surface-page active:cursor-grabbing"
           :class="[
             activeSessionId === session.ref.sessionId
-              ? 'border-secondary-400 text-surface-0'
-              : 'border-surface-700 text-surface-200 hover:border-surface-600',
+              ? 'border-line-selected text-fg-strong'
+              : 'border-line-subtle text-fg-default hover:border-line-default',
             draggedSessionId === session.ref.sessionId ? 'opacity-30' : '',
             dropTarget?.sessionId === session.ref.sessionId &&
             dropTarget.kind === 'before'
-              ? '!border-l-2 !border-l-secondary-400'
+              ? '!border-l-2 !border-l-line-selected'
               : '',
             dropTarget?.sessionId === session.ref.sessionId &&
             dropTarget.kind === 'after'
-              ? '!border-r-2 !border-r-secondary-400'
+              ? '!border-r-2 !border-r-line-selected'
               : '',
           ]"
           :aria-grabbed="draggedSessionId === session.ref.sessionId"
@@ -86,15 +86,15 @@ const {
             :class="statusDotClasses(session)"
             :aria-label="statusTitle(session)"
           />
-          <span class="font-mono text-xs truncate max-w-[180px]">
+          <span class="font-mono text-caption truncate max-w-45">
             {{ session.ref.sessionId }}
           </span>
           <button
-            class="shrink-0 text-surface-500 transition-colors hover:!text-danger-400"
+            class="shrink-0 text-fg-muted transition-colors hover:!text-fg-danger"
             title="Remove session"
             @click="remove($event, session.ref.sessionId)"
           >
-            <i class="fas fa-times text-xs" />
+            <i class="fas fa-times text-caption" />
           </button>
         </div>
         <div class="flex-1" />

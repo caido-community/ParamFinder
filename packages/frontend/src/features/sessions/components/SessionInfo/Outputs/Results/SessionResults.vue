@@ -21,14 +21,14 @@ const {
 <template>
   <div class="flex flex-col gap-2 flex-1 min-h-0">
     <div class="flex items-center justify-between gap-3 shrink-0">
-      <h4 class="text-sm font-medium text-surface-300 leading-snug">
+      <h4 class="text-caption font-medium text-fg-subtle">
         Results
-        <span class="text-surface-500">({{ findingCount }})</span>
+        <span class="text-fg-muted">({{ findingCount }})</span>
       </h4>
       <div class="flex items-center gap-3 shrink-0">
         <button
           type="button"
-          class="text-sm text-surface-400 transition-colors hover:text-surface-100 disabled:opacity-40 disabled:pointer-events-none"
+          class="text-caption text-fg-muted transition-colors hover:text-fg-strong disabled:opacity-40 disabled:pointer-events-none"
           :disabled="findingCount === 0"
           @click="copy"
         >
@@ -36,7 +36,7 @@ const {
         </button>
         <button
           type="button"
-          class="text-sm text-surface-400 transition-colors hover:text-surface-100 disabled:opacity-40 disabled:pointer-events-none"
+          class="text-caption text-fg-muted transition-colors hover:text-fg-strong disabled:opacity-40 disabled:pointer-events-none"
           :disabled="findingCount === 0"
           @click="download"
         >
@@ -45,7 +45,7 @@ const {
       </div>
     </div>
     <div
-      class="flex flex-col flex-1 min-h-0 rounded-lg bg-surface-900 px-1 py-2 overflow-auto font-mono text-sm leading-relaxed text-surface-200 border border-surface-700 select-text"
+      class="flex flex-col flex-1 min-h-0 rounded bg-surface-page px-1 py-2 overflow-auto font-mono text-caption text-fg-default border border-line-subtle select-text"
     >
       <EmptyMessage v-if="findings.length === 0" icon="fas fa-search">
         No parameters discovered yet.
@@ -55,11 +55,11 @@ const {
           v-for="finding in findings"
           :key="getFindingKey(finding)"
           type="button"
-          class="w-full rounded px-2 py-1 text-left transition-colors hover:bg-surface-800 focus-visible:outline focus-visible:outline-1 focus-visible:outline-secondary-400"
+          class="w-full rounded px-2 py-1 text-left transition-colors hover:bg-surface-raised focus-visible:outline focus-visible:outline-1 focus-visible:outline-line-focus"
           :class="
             selectedFindingKey === getFindingKey(finding)
-              ? 'bg-highlight text-surface-0'
-              : 'text-surface-200'
+              ? 'bg-surface-selected text-fg-strong'
+              : 'text-fg-default'
           "
           @click="openFinding(finding)"
         >
@@ -71,7 +71,7 @@ const {
       <button
         v-if="canLoadMore"
         type="button"
-        class="w-full rounded px-2 py-1 text-center text-xs text-secondary-300 hover:text-secondary-200"
+        class="w-full rounded px-2 py-1 text-center text-caption text-fg-secondary hover:text-fg-secondary-strong"
         @click="loadMore"
       >
         Load more findings

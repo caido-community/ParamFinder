@@ -34,8 +34,8 @@ const numberPt = {
 <template>
   <div class="p-4 space-y-4">
     <div>
-      <h3 class="text-md font-semibold">Request Settings</h3>
-      <p class="text-sm text-surface-400">
+      <h3 class="text-body font-bold">Request Settings</h3>
+      <p class="text-caption text-fg-muted">
         Tune request timing and learning behavior.
       </p>
     </div>
@@ -43,8 +43,10 @@ const numberPt = {
     <div v-if="data !== undefined" class="grid gap-x-8 gap-y-4 md:grid-cols-2">
       <div class="space-y-3">
         <div class="space-y-0">
-          <label class="text-sm font-medium block">Request delay (ms)</label>
-          <p class="text-xs text-surface-400 mt-px">
+          <label class="text-caption font-medium block"
+            >Request delay (ms)</label
+          >
+          <p class="text-caption text-fg-muted mt-px">
             Pause between consecutive requests.
           </p>
         </div>
@@ -58,10 +60,10 @@ const numberPt = {
 
       <div class="space-y-3">
         <div class="space-y-0">
-          <label class="text-sm font-medium block">
+          <label class="text-caption font-medium block">
             Request timeout (seconds)
           </label>
-          <p class="text-xs text-surface-400 mt-px">
+          <p class="text-caption text-fg-muted mt-px">
             Stop an individual request if it exceeds this duration.
           </p>
         </div>
@@ -78,10 +80,10 @@ const numberPt = {
 
       <div class="space-y-3">
         <div class="space-y-0">
-          <label class="text-sm font-medium block">
+          <label class="text-caption font-medium block">
             Scan timeout (seconds, optional)
           </label>
-          <p class="text-xs text-surface-400 mt-px">
+          <p class="text-caption text-fg-muted mt-px">
             Stop the complete learning and discovery run after this duration.
           </p>
         </div>
@@ -99,8 +101,10 @@ const numberPt = {
 
       <div class="space-y-3">
         <div class="space-y-0">
-          <label class="text-sm font-medium block">Learn requests count</label>
-          <p class="text-xs text-surface-400 mt-px">
+          <label class="text-caption font-medium block"
+            >Learn requests count</label
+          >
+          <p class="text-caption text-fg-muted mt-px">
             How many baseline responses to gather before discovery. Minimum 3,
             recommended 6+.
           </p>

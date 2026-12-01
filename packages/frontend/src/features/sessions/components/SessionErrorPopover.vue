@@ -50,7 +50,7 @@ const onBlur = () => {
   <button
     v-bind="$attrs"
     type="button"
-    class="inline-flex items-center gap-1.5 rounded-sm border-0 bg-transparent p-0 text-inherit cursor-help focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-danger-400"
+    class="inline-flex items-center gap-1.5 rounded border-0 bg-transparent p-0 text-inherit cursor-help focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-line-danger"
     aria-haspopup="dialog"
     :aria-expanded="visible"
     :aria-controls="popoverId"
@@ -71,9 +71,9 @@ const onBlur = () => {
     @show="visible = true"
     @hide="visible = false"
   >
-    <div class="max-w-96 space-y-1 text-sm">
-      <div class="font-medium text-danger-300">{{ title }}</div>
-      <div class="whitespace-pre-wrap break-words text-surface-200">
+    <div class="max-w-96 space-y-1 text-caption">
+      <div class="font-medium text-fg-danger">{{ title }}</div>
+      <div class="whitespace-pre-wrap break-words text-fg-default">
         {{ message }}
       </div>
     </div>

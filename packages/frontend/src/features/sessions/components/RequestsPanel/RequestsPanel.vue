@@ -24,7 +24,6 @@ const tabs: { label: string; value: SessionRequestsTab }[] = [
 ];
 
 const fullHeightCardPt = {
-  root: { style: "display: flex; flex-direction: column; height: 100%;" },
   body: { class: "flex-1 p-0 flex flex-col min-h-0" },
   content: { class: "flex-1 flex flex-col overflow-hidden min-h-0" },
 };
@@ -33,7 +32,7 @@ const fullHeightCardPt = {
 <template>
   <Splitter
     layout="vertical"
-    class="h-full min-h-0 requests-splitter"
+    class="h-full min-h-0"
     :pt="{ root: { class: 'overflow-hidden border-0 bg-transparent' } }"
   >
     <SplitterPanel
@@ -41,12 +40,11 @@ const fullHeightCardPt = {
       :min-size="20"
       :pt="{
         root: {
-          class: 'min-h-0 overflow-hidden flex flex-col',
-          style: 'flex-grow: 1;',
+          class: 'min-h-0 overflow-hidden flex flex-col grow',
         },
       }"
     >
-      <Card class="h-full" :pt="fullHeightCardPt">
+      <Card class="h-full flex flex-col" :pt="fullHeightCardPt">
         <template #content>
           <div class="p-1.5 flex items-center shrink-0">
             <SelectButton
@@ -70,12 +68,11 @@ const fullHeightCardPt = {
       :min-size="20"
       :pt="{
         root: {
-          class: 'min-h-0 overflow-hidden flex flex-col',
-          style: 'flex-grow: 1;',
+          class: 'min-h-0 overflow-hidden flex flex-col grow',
         },
       }"
     >
-      <Card class="h-full" :pt="fullHeightCardPt">
+      <Card class="h-full flex flex-col" :pt="fullHeightCardPt">
         <template #content>
           <RequestDetails />
         </template>
@@ -83,13 +80,3 @@ const fullHeightCardPt = {
     </SplitterPanel>
   </Splitter>
 </template>
-
-<style scoped>
-:deep(.p-splitter-gutter) {
-  background: var(--p-surface-900);
-}
-
-:deep(.p-splitter-gutter-handle) {
-  background: var(--p-surface-600);
-}
-</style>

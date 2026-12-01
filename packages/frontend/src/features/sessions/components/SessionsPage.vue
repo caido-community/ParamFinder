@@ -20,7 +20,6 @@ const hasSessions = computed(() => sessionsStore.list.length > 0);
 const hasActive = computed(() => sessionsStore.activeSession !== undefined);
 
 const emptyCardPt = {
-  root: { style: "display: flex; flex-direction: column;" },
   body: { class: "flex-1 p-0 flex flex-col min-h-0" },
   content: { class: "flex-1 flex items-center justify-center" },
 };
@@ -30,15 +29,19 @@ const emptyCardPt = {
   <div class="h-full flex flex-col gap-1 min-h-0">
     <SessionTabs />
 
-    <Card v-if="noProject" class="flex-1 min-h-0" :pt="emptyCardPt">
+    <Card
+      v-if="noProject"
+      class="flex-1 min-h-0 flex flex-col"
+      :pt="emptyCardPt"
+    >
       <template #content>
         <div class="flex flex-col items-center gap-3 text-center px-6 py-12">
-          <i class="fas fa-folder-open text-4xl text-surface-500" />
+          <i class="fas fa-folder-open icon-message text-fg-muted" />
           <div>
-            <h2 class="text-lg font-semibold text-surface-100">
+            <h2 class="text-heading font-bold text-fg-strong">
               No project selected
             </h2>
-            <p class="text-sm text-surface-400 mt-1">
+            <p class="text-caption text-fg-muted mt-1">
               Open or create a project in Caido to use ParamFinder.
             </p>
           </div>
@@ -46,17 +49,21 @@ const emptyCardPt = {
       </template>
     </Card>
 
-    <Card v-else-if="!hasSessions" class="flex-1 min-h-0" :pt="emptyCardPt">
+    <Card
+      v-else-if="!hasSessions"
+      class="flex-1 min-h-0 flex flex-col"
+      :pt="emptyCardPt"
+    >
       <template #content>
         <div class="flex flex-col items-center gap-3 text-center px-6 py-12">
-          <i class="fas fa-search text-4xl text-surface-500" />
+          <i class="fas fa-search icon-message text-fg-muted" />
           <div>
-            <h2 class="text-lg font-semibold text-surface-100">
+            <h2 class="text-heading font-bold text-fg-strong">
               No ParamFinder sessions yet
             </h2>
-            <p class="text-sm text-surface-400 mt-1">
+            <p class="text-caption text-fg-muted mt-1">
               Right-click any HTTP request and run a
-              <span class="text-surface-200 font-medium">Param Finder</span>
+              <span class="text-fg-default font-medium">Param Finder</span>
               command, or open the command palette (Ctrl/Cmd+Shift+P).
             </p>
           </div>
@@ -76,8 +83,7 @@ const emptyCardPt = {
         :min-size="20"
         :pt="{
           root: {
-            class: 'min-h-0 overflow-hidden flex flex-col',
-            style: 'flex-grow: 1;',
+            class: 'min-h-0 overflow-hidden flex flex-col grow',
           },
         }"
       >
@@ -88,8 +94,7 @@ const emptyCardPt = {
         :min-size="30"
         :pt="{
           root: {
-            class: 'min-h-0 overflow-hidden flex flex-col',
-            style: 'flex-grow: 1;',
+            class: 'min-h-0 overflow-hidden flex flex-col grow',
           },
         }"
       >
@@ -97,7 +102,7 @@ const emptyCardPt = {
       </SplitterPanel>
     </Splitter>
 
-    <Card v-else class="flex-1 min-h-0" :pt="emptyCardPt">
+    <Card v-else class="flex-1 min-h-0 flex flex-col" :pt="emptyCardPt">
       <template #content>
         <EmptyMessage :fill="false" icon="fas fa-arrow-up">
           Select a session above to view its details.

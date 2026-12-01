@@ -1,4 +1,8 @@
-import { defaultConfig } from "@caido/eslint-config";
+import {
+  defaultConfig,
+  designPlugin,
+  designRules,
+} from "@caido/eslint-config";
 
 /** @type {import('eslint').Linter.Config } */
 export default [
@@ -20,6 +24,18 @@ export default [
       "@typescript-eslint/strict-boolean-expressions": "off",
       "@typescript-eslint/switch-exhaustiveness-check": "off",
       "compat/compat": "off",
+    },
+  },
+  {
+    files: ["packages/frontend/src/**/*.{ts,vue}"],
+    plugins: { design: designPlugin },
+    rules: designRules,
+  },
+  {
+    files: ["packages/frontend/src/**/*.spec.ts"],
+    rules: {
+      "design/no-stock-color": "off",
+      "design/no-raw-color": "off",
     },
   },
 ]

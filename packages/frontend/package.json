@@ -6,7 +6,8 @@
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
-    "@caido/primevue": "0.3.3",
+    "@caido/primevue": "0.5.1",
+    "@caido/tokens": "0.1.0",
     "@paramfinder/engine": "workspace:*",
     "@tanstack/vue-virtual": "^3.13.29",
     "@vueuse/core": "^14.3.0",

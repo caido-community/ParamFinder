@@ -94,9 +94,8 @@ const commands: { name: string; description: string }[] = [
 
     <div class="flex-1 min-h-0 flex gap-1">
       <Card
-        class="hidden md:flex shrink-0 w-52"
+        class="flex flex-col shrink-0 w-52"
         :pt="{
-          root: { style: 'display: flex; flex-direction: column;' },
           body: { class: 'flex-1 p-0 flex flex-col min-h-0' },
           content: { class: 'flex-1 min-h-0 overflow-auto' },
         }"
@@ -107,11 +106,11 @@ const commands: { name: string; description: string }[] = [
               v-for="section in sections"
               :key="section.id"
               type="button"
-              class="w-full text-left px-3 py-2 rounded text-sm transition-colors"
+              class="w-full text-left px-3 py-2 rounded text-caption transition-colors"
               :class="
                 activeSection === section.id
-                  ? 'bg-surface-700 text-surface-100 font-medium'
-                  : 'text-surface-200 hover:text-surface-100 hover:bg-surface-800'
+                  ? 'bg-surface-selected text-fg-strong font-medium'
+                  : 'text-fg-default hover:text-fg-strong hover:bg-surface-raised'
               "
               @click="scrollToSection(section.id)"
             >
@@ -122,9 +121,8 @@ const commands: { name: string; description: string }[] = [
       </Card>
 
       <Card
-        class="flex-1 min-h-0 h-full"
+        class="flex-1 min-h-0 h-full flex flex-col"
         :pt="{
-          root: { style: 'display: flex; flex-direction: column;' },
           body: { class: 'flex-1 p-0 flex flex-col min-h-0' },
           content: { class: 'flex-1 min-h-0 overflow-auto' },
         }"
@@ -135,11 +133,9 @@ const commands: { name: string; description: string }[] = [
             class="h-full overflow-auto scroll-smooth px-6 py-5"
             @scroll.passive="handleScroll"
           >
-            <div class="max-w-2xl space-y-10 text-surface-300 leading-relaxed">
+            <div class="max-w-2xl space-y-10 text-fg-subtle">
               <section id="how-it-works" class="scroll-mt-4 space-y-3">
-                <h3 class="text-base font-semibold text-surface-100">
-                  How it works
-                </h3>
+                <h3 class="text-body font-bold text-fg-strong">How it works</h3>
                 <p>
                   ParamFinder discovers hidden HTTP parameters, meaning inputs
                   the server reads but that aren't referenced anywhere in the
@@ -148,11 +144,11 @@ const commands: { name: string; description: string }[] = [
                 </p>
                 <p>
                   It runs in two phases. First it sends a small batch of
-                  <span class="text-surface-100 font-medium">learning</span>
+                  <span class="text-fg-strong font-medium">learning</span>
                   requests to build a baseline of how the target normally
                   responds, capturing status codes, response length, reflected
                   content, headers, and timing. Then it enters
-                  <span class="text-surface-100 font-medium">discovery</span>,
+                  <span class="text-fg-strong font-medium">discovery</span>,
                   mutating requests with names from your wordlists and packing
                   many candidates into each request. When a response deviates
                   from the baseline, ParamFinder bisects the batch to isolate
@@ -168,38 +164,36 @@ const commands: { name: string; description: string }[] = [
               </section>
 
               <section id="getting-started" class="scroll-mt-4 space-y-3">
-                <h3 class="text-base font-semibold text-surface-100">
+                <h3 class="text-body font-bold text-fg-strong">
                   Getting started
                 </h3>
                 <ol class="space-y-4">
                   <li class="flex gap-3">
                     <span
-                      class="shrink-0 mt-0.5 w-6 h-6 grid place-items-center rounded-full bg-surface-700 text-surface-100 text-xs font-medium"
+                      class="shrink-0 mt-0.5 w-6 h-6 grid place-items-center rounded-full bg-fill-neutral-subtle text-fg-strong text-caption font-medium"
                       >1</span
                     >
                     <span>
                       Open the
-                      <span class="text-surface-100 font-medium"
-                        >Wordlists</span
-                      >
+                      <span class="text-fg-strong font-medium">Wordlists</span>
                       tab and import at least one wordlist. Enable it for the
                       attack types you want to test.
                     </span>
                   </li>
                   <li class="flex gap-3">
                     <span
-                      class="shrink-0 mt-0.5 w-6 h-6 grid place-items-center rounded-full bg-surface-700 text-surface-100 text-xs font-medium"
+                      class="shrink-0 mt-0.5 w-6 h-6 grid place-items-center rounded-full bg-fill-neutral-subtle text-fg-strong text-caption font-medium"
                       >2</span
                     >
                     <span>
                       Right-click any HTTP request in HTTP History, Replay, or
                       any request editor and choose a
-                      <span class="text-surface-100 font-medium"
+                      <span class="text-fg-strong font-medium"
                         >Param Finder</span
                       >
                       command. The command palette
                       <code
-                        class="px-1.5 py-0.5 rounded bg-surface-700 font-mono text-xs text-surface-100"
+                        class="px-1.5 py-0.5 rounded bg-fill-neutral-subtle font-mono text-caption text-fg-strong"
                         >Ctrl/Cmd+Shift+P</code
                       >
                       works too.
@@ -207,12 +201,12 @@ const commands: { name: string; description: string }[] = [
                   </li>
                   <li class="flex gap-3">
                     <span
-                      class="shrink-0 mt-0.5 w-6 h-6 grid place-items-center rounded-full bg-surface-700 text-surface-100 text-xs font-medium"
+                      class="shrink-0 mt-0.5 w-6 h-6 grid place-items-center rounded-full bg-fill-neutral-subtle text-fg-strong text-caption font-medium"
                       >3</span
                     >
                     <span>
                       Track progress and review results in the
-                      <span class="text-surface-100 font-medium">Sessions</span>
+                      <span class="text-fg-strong font-medium">Sessions</span>
                       tab.
                     </span>
                   </li>
@@ -220,9 +214,7 @@ const commands: { name: string; description: string }[] = [
               </section>
 
               <section id="attack-types" class="scroll-mt-4 space-y-3">
-                <h3 class="text-base font-semibold text-surface-100">
-                  Attack types
-                </h3>
+                <h3 class="text-body font-bold text-fg-strong">Attack types</h3>
                 <p>
                   An attack type decides where candidate parameter names are
                   injected. Each scan targets one attack type, and wordlists are
@@ -233,12 +225,12 @@ const commands: { name: string; description: string }[] = [
                   <div
                     v-for="type in attackTypeInfo"
                     :key="type.name"
-                    class="rounded-md border border-surface-600 bg-surface-800 px-4 py-3"
+                    class="rounded border border-line-default bg-surface-raised px-4 py-3"
                   >
-                    <span class="text-sm font-semibold text-surface-100">{{
+                    <span class="text-caption font-bold text-fg-strong">{{
                       type.name
                     }}</span>
-                    <p class="text-sm text-surface-300 mt-1">
+                    <p class="text-caption text-fg-subtle mt-1">
                       {{ type.description }}
                     </p>
                   </div>
@@ -246,15 +238,13 @@ const commands: { name: string; description: string }[] = [
               </section>
 
               <section id="commands" class="scroll-mt-4 space-y-3">
-                <h3 class="text-base font-semibold text-surface-100">
-                  Commands
-                </h3>
+                <h3 class="text-body font-bold text-fg-strong">Commands</h3>
                 <p>
                   ParamFinder registers these commands on requests across Caido.
                   Trigger them from a request's right-click menu or from the
                   command palette
                   <code
-                    class="px-1.5 py-0.5 rounded bg-surface-700 font-mono text-xs text-surface-100"
+                    class="px-1.5 py-0.5 rounded bg-fill-neutral-subtle font-mono text-caption text-fg-strong"
                     >Ctrl/Cmd+Shift+P</code
                   >. Selecting multiple rows starts a scan for each request.
                 </p>
@@ -262,12 +252,12 @@ const commands: { name: string; description: string }[] = [
                   <div
                     v-for="command in commands"
                     :key="command.name"
-                    class="rounded-md border border-surface-600 bg-surface-800 px-4 py-3"
+                    class="rounded border border-line-default bg-surface-raised px-4 py-3"
                   >
-                    <span class="font-mono text-sm text-surface-100">{{
+                    <span class="font-mono text-caption text-fg-strong">{{
                       command.name
                     }}</span>
-                    <p class="text-sm text-surface-300 mt-1">
+                    <p class="text-caption text-fg-subtle mt-1">
                       {{ command.description }}
                     </p>
                   </div>
@@ -275,20 +265,20 @@ const commands: { name: string; description: string }[] = [
               </section>
 
               <section id="advanced-scan" class="scroll-mt-4 space-y-3">
-                <h3 class="text-base font-semibold text-surface-100">
+                <h3 class="text-body font-bold text-fg-strong">
                   Advanced scan
                 </h3>
                 <p>
                   The Advanced Scan dialog, opened by the
-                  <span class="text-surface-100 font-medium"
+                  <span class="text-fg-strong font-medium"
                     >Param Finder [ADVANCED]</span
                   >
                   command, lets you override options for a single scan without
                   changing your saved settings.
                 </p>
-                <ul class="list-disc pl-5 space-y-2 marker:text-surface-400">
+                <ul class="list-disc pl-5 space-y-2 marker:text-fg-muted">
                   <li>
-                    <span class="text-surface-100 font-medium"
+                    <span class="text-fg-strong font-medium"
                       >Custom parameter value</span
                     >
                     sets the value assigned to each tested parameter. A random
@@ -296,7 +286,7 @@ const commands: { name: string; description: string }[] = [
                     blank to use the default.
                   </li>
                   <li>
-                    <span class="text-surface-100 font-medium"
+                    <span class="text-fg-strong font-medium"
                       >Max parameters per request</span
                     >
                     controls how many candidate names are packed into a single
@@ -305,12 +295,12 @@ const commands: { name: string; description: string }[] = [
                     requests.
                   </li>
                   <li>
-                    <span class="text-surface-100 font-medium"
+                    <span class="text-fg-strong font-medium"
                       >JSON body path</span
                     >
                     applies to body attacks. It takes a JSONPath such as
                     <code
-                      class="px-1.5 py-0.5 rounded bg-surface-700 font-mono text-xs text-surface-100"
+                      class="px-1.5 py-0.5 rounded bg-fill-neutral-subtle font-mono text-caption text-fg-strong"
                       >$.data.user</code
                     >
                     that points to the object where parameters are injected. Use
@@ -318,7 +308,7 @@ const commands: { name: string; description: string }[] = [
                     request has no body, a JSON body is generated for you.
                   </li>
                   <li>
-                    <span class="text-surface-100 font-medium"
+                    <span class="text-fg-strong font-medium"
                       >Cache-buster parameter</span
                     >
                     applies to header attacks. It adds a random parameter so
@@ -328,29 +318,25 @@ const commands: { name: string; description: string }[] = [
               </section>
 
               <section id="wordlists" class="scroll-mt-4 space-y-3">
-                <h3 class="text-base font-semibold text-surface-100">
-                  Wordlists
-                </h3>
+                <h3 class="text-body font-bold text-fg-strong">Wordlists</h3>
                 <p>
                   Wordlists are the pool of candidate parameter names
                   ParamFinder tries. Manage them in the
-                  <span class="text-surface-100 font-medium">Wordlists</span>
+                  <span class="text-fg-strong font-medium">Wordlists</span>
                   tab.
                 </p>
-                <ul class="list-disc pl-5 space-y-2 marker:text-surface-400">
+                <ul class="list-disc pl-5 space-y-2 marker:text-fg-muted">
                   <li>
                     Import a
-                    <span class="text-surface-100 font-medium">preset</span>
+                    <span class="text-fg-strong font-medium">preset</span>
                     with one click, create your own, or paste and upload a
                     custom list.
                   </li>
                   <li>
                     Toggle each list
-                    <span class="text-surface-100 font-medium">Enabled</span>
+                    <span class="text-fg-strong font-medium">Enabled</span>
                     and assign the
-                    <span class="text-surface-100 font-medium"
-                      >attack types</span
-                    >
+                    <span class="text-fg-strong font-medium">attack types</span>
                     it applies to. Only enabled lists matching the scan's attack
                     type are used, so a scan won't run if nothing is enabled for
                     that type.
@@ -359,12 +345,12 @@ const commands: { name: string; description: string }[] = [
               </section>
 
               <section id="results" class="scroll-mt-4 space-y-3">
-                <h3 class="text-base font-semibold text-surface-100">
+                <h3 class="text-body font-bold text-fg-strong">
                   Reviewing results
                 </h3>
                 <p>
                   Every scan you start becomes a session in the
-                  <span class="text-surface-100 font-medium">Sessions</span>
+                  <span class="text-fg-strong font-medium">Sessions</span>
                   tab. Each session shows live progress, the request being
                   tested, and stats such as how many requests have been sent.
                   You can pause, resume, or cancel a running session.
@@ -379,30 +365,25 @@ const commands: { name: string; description: string }[] = [
               </section>
 
               <section id="settings" class="scroll-mt-4 space-y-3">
-                <h3 class="text-base font-semibold text-surface-100">
-                  Settings
-                </h3>
+                <h3 class="text-body font-bold text-fg-strong">Settings</h3>
                 <p>
                   The
-                  <span class="text-surface-100 font-medium">Settings</span>
+                  <span class="text-fg-strong font-medium">Settings</span>
                   tab holds the defaults applied to new scans. Request settings
                   control timing and learning.
                 </p>
-                <ul class="list-disc pl-5 space-y-2 marker:text-surface-400">
+                <ul class="list-disc pl-5 space-y-2 marker:text-fg-muted">
                   <li>
-                    <span class="text-surface-100 font-medium"
-                      >Request delay</span
+                    <span class="text-fg-strong font-medium">Request delay</span
                     >,
-                    <span class="text-surface-100 font-medium"
+                    <span class="text-fg-strong font-medium"
                       >request timeout</span
                     >, and an optional
-                    <span class="text-surface-100 font-medium"
-                      >scan timeout</span
-                    >
+                    <span class="text-fg-strong font-medium">scan timeout</span>
                     bound how long a whole run may take.
                   </li>
                   <li>
-                    <span class="text-surface-100 font-medium"
+                    <span class="text-fg-strong font-medium"
                       >Learn requests count</span
                     >
                     is the number of baseline requests gathered before
@@ -411,35 +392,35 @@ const commands: { name: string; description: string }[] = [
                   </li>
                 </ul>
                 <p>Advanced settings fine-tune detection.</p>
-                <ul class="list-disc pl-5 space-y-2 marker:text-surface-400">
+                <ul class="list-disc pl-5 space-y-2 marker:text-fg-muted">
                   <li>
-                    <span class="text-surface-100 font-medium"
+                    <span class="text-fg-strong font-medium"
                       >Auto-detect max sizes</span
                     >
                     probes the largest URL, header, and body the server accepts.
                     Turn it off to set the limits manually.
                   </li>
                   <li>
-                    <span class="text-surface-100 font-medium"
+                    <span class="text-fg-strong font-medium"
                       >WAF detection</span
                     >
                     and
-                    <span class="text-surface-100 font-medium"
+                    <span class="text-fg-strong font-medium"
                       >Ignore Cloudflare WAF blocks</span
                     >
                     keep firewall responses from becoming false findings.
                   </li>
                   <li>
-                    <span class="text-surface-100 font-medium"
+                    <span class="text-fg-strong font-medium"
                       >Additional checks</span
                     >
                     and
-                    <span class="text-surface-100 font-medium">Autopilot</span>
+                    <span class="text-fg-strong font-medium">Autopilot</span>
                     trade extra requests for fewer false positives by verifying
                     findings and adapting to the target.
                   </li>
                   <li>
-                    <span class="text-surface-100 font-medium"
+                    <span class="text-fg-strong font-medium"
                       >Anomaly types to ignore</span
                     >
                     suppresses specific detectors that don't apply to the
@@ -449,11 +430,11 @@ const commands: { name: string; description: string }[] = [
               </section>
 
               <section id="tips" class="scroll-mt-4 space-y-3">
-                <h3 class="text-base font-semibold text-surface-100">Tips</h3>
-                <ul class="list-disc pl-5 space-y-2 marker:text-surface-400">
+                <h3 class="text-body font-bold text-fg-strong">Tips</h3>
+                <ul class="list-disc pl-5 space-y-2 marker:text-fg-muted">
                   <li>
                     Increase
-                    <span class="text-surface-100 font-medium"
+                    <span class="text-fg-strong font-medium"
                       >Learn requests count</span
                     >
                     on noisy targets to reduce false positives.
@@ -464,7 +445,7 @@ const commands: { name: string; description: string }[] = [
                   </li>
                   <li>
                     Use
-                    <span class="text-surface-100 font-medium"
+                    <span class="text-fg-strong font-medium"
                       >Anomaly types to ignore</span
                     >
                     to suppress detectors that don't apply to the target.

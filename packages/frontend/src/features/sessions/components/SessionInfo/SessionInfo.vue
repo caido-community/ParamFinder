@@ -17,7 +17,6 @@ defineOptions({ name: "SessionInfo" });
 const store = useSessionsStore();
 
 const fullHeightCardPt = {
-  root: { style: "display: flex; flex-direction: column; height: 100%;" },
   body: { class: "flex-1 p-0 flex flex-col min-h-0" },
   content: { class: "flex-1 flex flex-col overflow-hidden min-h-0" },
 };
@@ -32,7 +31,7 @@ const progressPercent = computed(() =>
 <template>
   <Card
     v-if="session !== undefined && stats !== undefined"
-    class="h-full"
+    class="h-full flex flex-col"
     :pt="fullHeightCardPt"
   >
     <template #content>
@@ -45,7 +44,7 @@ const progressPercent = computed(() =>
         <div class="flex items-center justify-between gap-2 shrink-0">
           <SessionStats :stats="stats" />
           <span
-            class="shrink-0 text-sm tabular-nums font-medium text-surface-100"
+            class="shrink-0 text-caption tabular-nums font-medium text-fg-strong"
           >
             {{ progressPercent }}%
           </span>

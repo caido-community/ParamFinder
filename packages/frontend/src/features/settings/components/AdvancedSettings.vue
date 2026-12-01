@@ -104,17 +104,17 @@ const numberPt = {
 <template>
   <div v-if="data !== undefined" class="p-4 space-y-4">
     <div>
-      <h3 class="text-md font-semibold">Advanced Settings</h3>
-      <p class="text-sm text-surface-400">
+      <h3 class="text-body font-bold">Advanced Settings</h3>
+      <p class="text-caption text-fg-muted">
         Fine-tune detection behavior and limits.
       </p>
     </div>
 
-    <div class="rounded border border-surface-700 divide-y divide-surface-700">
+    <div class="rounded border border-line-subtle divide-y divide-line-subtle">
       <div class="flex items-center justify-between gap-6 px-4 py-3">
         <div class="min-w-0">
-          <label class="text-sm font-medium">Auto-detect max sizes</label>
-          <p class="text-sm text-surface-400">
+          <label class="text-caption font-medium">Auto-detect max sizes</label>
+          <p class="text-caption text-fg-muted">
             Discover the maximum URL, header, and body sizes the server accepts.
           </p>
         </div>
@@ -126,10 +126,10 @@ const numberPt = {
 
       <div
         v-if="!data.autoDetectMaxSize"
-        class="grid gap-4 sm:grid-cols-3 px-4 py-3 bg-surface-800/30"
+        class="grid gap-4 sm:grid-cols-3 px-4 py-3 bg-surface-raised/30"
       >
         <div class="space-y-1">
-          <label class="text-xs font-medium block text-surface-300"
+          <label class="text-caption font-medium block text-fg-subtle"
             >Max URL size</label
           >
           <InputNumber
@@ -141,7 +141,7 @@ const numberPt = {
           />
         </div>
         <div class="space-y-1">
-          <label class="text-xs font-medium block text-surface-300"
+          <label class="text-caption font-medium block text-fg-subtle"
             >Max header size</label
           >
           <InputNumber
@@ -153,7 +153,7 @@ const numberPt = {
           />
         </div>
         <div class="space-y-1">
-          <label class="text-xs font-medium block text-surface-300"
+          <label class="text-caption font-medium block text-fg-subtle"
             >Max body size</label
           >
           <InputNumber
@@ -172,8 +172,8 @@ const numberPt = {
         class="flex items-center justify-between gap-6 px-4 py-3"
       >
         <div class="min-w-0">
-          <label class="text-sm font-medium">{{ toggle.label }}</label>
-          <p class="text-sm text-surface-400">{{ toggle.description }}</p>
+          <label class="text-caption font-medium">{{ toggle.label }}</label>
+          <p class="text-caption text-fg-muted">{{ toggle.description }}</p>
         </div>
         <ToggleSwitch
           :model-value="getBool(toggle.field)"
@@ -183,10 +183,10 @@ const numberPt = {
     </div>
 
     <div>
-      <label class="text-sm font-medium block mb-1">
+      <label class="text-caption font-medium block mb-1">
         Anomaly types to ignore
       </label>
-      <p class="text-xs text-surface-400 mb-2">
+      <p class="text-caption text-fg-muted mb-2">
         Skip findings caused by selected anomaly types to suppress false
         positives.
       </p>
