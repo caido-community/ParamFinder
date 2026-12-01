@@ -8,7 +8,7 @@ export default defineConfig({
   id,
   name: "ParamFinder",
   description: "Discover hidden parameters.",
-  version: "2.0.3",
+  version: "2.1.0",
   author: {
     name: "bebiks",
     email: "lukasz@caido.io",
