@@ -30,8 +30,8 @@ const importPreset = async (preset: (typeof wordlistPresets)[number]) => {
 <template>
   <div class="p-4">
     <div class="mb-3">
-      <h3 class="text-md font-semibold">Preset Wordlists</h3>
-      <p class="text-sm text-surface-400">
+      <h3 class="text-body font-bold">Preset Wordlists</h3>
+      <p class="text-caption text-fg-muted">
         Popular wordlists curated for parameter discovery.
       </p>
     </div>
@@ -40,13 +40,13 @@ const importPreset = async (preset: (typeof wordlistPresets)[number]) => {
       <div
         v-for="preset in wordlistPresets"
         :key="preset.name"
-        class="flex flex-col gap-2 p-3 rounded border border-surface-700 bg-surface-800/50"
+        class="flex flex-col gap-2 p-3 rounded border border-line-subtle bg-surface-raised/50"
       >
         <div class="flex-1">
-          <div class="text-sm text-surface-100">
+          <div class="text-caption text-fg-strong">
             {{ preset.name }}
           </div>
-          <p class="text-xs text-surface-400 mt-1">
+          <p class="text-caption text-fg-muted mt-1">
             {{ preset.description }}
           </p>
         </div>
@@ -54,7 +54,7 @@ const importPreset = async (preset: (typeof wordlistPresets)[number]) => {
           label="Import"
           icon="fas fa-download"
           size="small"
-          severity="secondary"
+          severity="contrast"
           outlined
           :loading="importing === preset.name"
           :disabled="mutating"

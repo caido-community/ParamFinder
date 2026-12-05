@@ -12,11 +12,12 @@ const { progress } = defineProps<{ progress: number }>();
     :show-value="false"
     :pt="{
       root: {
-        class: 'h-1.5 rounded-full overflow-hidden relative bg-surface-700',
+        class:
+          'h-1.5 rounded-full overflow-hidden relative bg-fill-neutral-subtle',
       },
       value: {
         class:
-          'absolute top-0 left-0 h-full bg-secondary-400 rounded-full transition-all duration-300 ease-out',
+          'absolute top-0 left-0 h-full bg-fill-secondary rounded-full transition-all duration-300 ease-out',
       },
     }"
   />

@@ -85,8 +85,8 @@ const clearAll = () => {
       class="p-4 pb-3 shrink-0 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
     >
       <div class="space-y-0.5">
-        <h3 class="text-md font-semibold">Active Wordlists</h3>
-        <p class="text-sm text-surface-400">
+        <h3 class="text-body font-bold">Active Wordlists</h3>
+        <p class="text-caption text-fg-muted">
           Toggle wordlists and choose which attack types they apply to.
         </p>
       </div>
@@ -95,7 +95,7 @@ const clearAll = () => {
           label="Create"
           icon="fas fa-plus"
           size="small"
-          severity="secondary"
+          severity="contrast"
           outlined
           @click="emit('create')"
         />
@@ -103,7 +103,7 @@ const clearAll = () => {
           label="Import File"
           icon="fas fa-file-import"
           size="small"
-          severity="secondary"
+          severity="contrast"
           outlined
           :disabled="mutating"
           @click="fileInput?.click()"
@@ -119,7 +119,7 @@ const clearAll = () => {
           label="Clear All"
           icon="fas fa-trash"
           size="small"
-          severity="secondary"
+          severity="contrast"
           outlined
           :disabled="wordlists.length === 0 || mutating"
           @click="clearAll"
@@ -139,7 +139,7 @@ const clearAll = () => {
         root: { class: 'flex-1 min-h-0 flex flex-col' },
         tableContainer: { class: 'flex-1 min-h-0' },
         emptyMessage: {
-          class: 'text-center text-sm text-surface-400 py-6',
+          class: 'text-center text-caption text-fg-muted py-6',
         },
       }"
     >
@@ -148,7 +148,7 @@ const clearAll = () => {
           No wordlists imported. Create a new one or import a preset below.
         </EmptyMessage>
       </template>
-      <Column header="Enabled" style="width: 90px">
+      <Column header="Enabled" class="w-22.5">
         <template #body="{ data }">
           <Checkbox
             :model-value="data.enabled"
@@ -160,10 +160,12 @@ const clearAll = () => {
       </Column>
       <Column field="path" header="Name">
         <template #body="{ data }">
-          <span class="text-sm select-text">{{ displayName(data.path) }}</span>
+          <span class="text-caption select-text">{{
+            displayName(data.path)
+          }}</span>
         </template>
       </Column>
-      <Column header="Attack Types" style="width: 280px">
+      <Column header="Attack Types" class="w-70">
         <template #body="{ data }">
           <SelectButton
             :model-value="data.attackTypes"
@@ -177,13 +179,13 @@ const clearAll = () => {
           />
         </template>
       </Column>
-      <Column header="Actions" style="width: 110px">
+      <Column header="Actions" class="w-27.5">
         <template #body="{ data }">
           <Button
             v-tooltip.left="'Remove wordlist'"
             icon="fas fa-trash"
             size="small"
-            severity="secondary"
+            severity="contrast"
             text
             :disabled="mutating"
             @click="remove(data)"

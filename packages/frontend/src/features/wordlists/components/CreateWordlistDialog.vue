@@ -70,25 +70,25 @@ const submit = async () => {
     :visible="visible"
     modal
     header="Create Wordlist"
-    :style="{ width: '600px', maxWidth: '90vw' }"
+    class="w-dialog-md max-w-9/10"
     @update:visible="emit('update:visible', $event)"
   >
     <div class="space-y-3">
       <div>
-        <label class="text-sm font-medium block mb-1">Filename</label>
+        <label class="text-caption font-medium block mb-1">Filename</label>
         <InputText
           v-model="filename"
-          class="w-full text-sm"
+          class="w-full text-caption"
           placeholder="custom-params.txt"
         />
       </div>
       <div>
-        <label class="text-sm font-medium block mb-1">Parameters</label>
-        <p class="text-xs text-surface-400 mb-2">One parameter per line.</p>
+        <label class="text-caption font-medium block mb-1">Parameters</label>
+        <p class="text-caption text-fg-muted mb-2">One parameter per line.</p>
         <Textarea
           v-model="content"
           rows="12"
-          class="w-full text-xs"
+          class="w-full text-caption"
           placeholder="id&#10;user&#10;token"
         />
       </div>
@@ -98,7 +98,7 @@ const submit = async () => {
       <div class="flex justify-end gap-2">
         <Button
           label="Cancel"
-          severity="secondary"
+          severity="contrast"
           outlined
           @click="emit('update:visible', false)"
         />

@@ -23,7 +23,7 @@ const errorMessage = computed(() => session.error?.message);
 <template>
   <SessionErrorPopover
     v-if="errorMessage !== undefined"
-    class="inline-flex items-center gap-1.5 text-sm leading-snug"
+    class="inline-flex items-center gap-1.5 text-caption"
     :title="stateMeta.label"
     :message="errorMessage"
   >
@@ -31,18 +31,18 @@ const errorMessage = computed(() => session.error?.message);
       class="w-1.5 h-1.5 rounded-full shrink-0"
       :class="[dotClass, isRunning ? 'animate-pulse' : '']"
     />
-    <span class="text-surface-200">{{ stateMeta.label }}</span>
+    <span class="text-fg-default">{{ stateMeta.label }}</span>
   </SessionErrorPopover>
 
   <span
     v-else
-    class="inline-flex items-center gap-1.5 text-sm leading-snug"
+    class="inline-flex items-center gap-1.5 text-caption"
     :aria-label="stateMeta.label"
   >
     <span
       class="w-1.5 h-1.5 rounded-full shrink-0"
       :class="[dotClass, isRunning ? 'animate-pulse' : '']"
     />
-    <span class="text-surface-200">{{ stateMeta.label }}</span>
+    <span class="text-fg-default">{{ stateMeta.label }}</span>
   </span>
 </template>

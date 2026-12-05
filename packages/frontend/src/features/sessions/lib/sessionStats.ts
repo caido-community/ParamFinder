@@ -27,11 +27,11 @@ export type SessionCapabilities = {
 };
 
 export const statusToneClasses: Record<StatusTone, string> = {
-  info: "bg-blue-400",
-  warning: "bg-yellow-400",
-  success: "bg-success-400",
-  danger: "bg-danger-400",
-  neutral: "bg-surface-400",
+  info: "bg-fill-info",
+  warning: "bg-fill-warn",
+  success: "bg-fill-success",
+  danger: "bg-fill-danger",
+  neutral: "bg-fill-neutral",
 };
 
 export function getSessionCapabilities(

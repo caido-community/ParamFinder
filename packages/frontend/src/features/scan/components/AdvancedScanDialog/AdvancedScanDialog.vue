@@ -67,7 +67,7 @@ const submit = () => {
     v-model:visible="visible"
     modal
     header="Advanced Scan"
-    :style="{ width: '500px', maxWidth: '92vw' }"
+    class="w-125 max-w-11/12"
   >
     <div class="flex flex-col gap-3">
       <SelectButton
@@ -80,12 +80,12 @@ const submit = () => {
         :pt="{
           root: {
             class:
-              'flex w-full gap-1 p-1 rounded-md border border-surface-700 bg-surface-900 [&>*]:flex-1 [&>*]:justify-center',
+              'flex w-full gap-1 p-1 rounded border border-line-subtle bg-surface-page [&>*]:flex-1 [&>*]:justify-center',
           },
         }"
       >
         <template #option="{ option }">
-          <i :class="option.icon" class="text-xs" />
+          <i :class="option.icon" class="text-caption" />
           <span>{{ option.label }}</span>
         </template>
       </SelectButton>
@@ -93,32 +93,32 @@ const submit = () => {
       <div class="flex flex-col gap-1">
         <div class="grid grid-cols-[1fr_140px] gap-2.5">
           <label
-            class="flex flex-col gap-1 text-xs font-medium text-surface-200"
+            class="flex flex-col gap-1 text-caption font-medium text-fg-default"
           >
             Custom value
             <InputText
               ref="customValueInput"
               v-model="customValue"
               placeholder="Random if empty"
-              class="w-full text-sm"
+              class="w-full text-caption"
               autocomplete="off"
               @keyup.enter="submit"
             />
           </label>
           <label
-            class="flex flex-col gap-1 text-xs font-medium text-surface-200"
+            class="flex flex-col gap-1 text-caption font-medium text-fg-default"
           >
             Params / request
             <InputNumber
               v-model="maxParametersAmount"
               :min="1"
               fluid
-              input-class="text-sm"
+              input-class="text-caption"
               placeholder="Auto"
             />
           </label>
         </div>
-        <p class="text-[11px] text-surface-500">
+        <p class="text-caption text-fg-muted">
           A random suffix keeps every value unique. Leave params empty to
           auto-detect.
         </p>
@@ -128,13 +128,13 @@ const submit = () => {
         v-if="attackType === 'body' && bodyState.kind === 'valid'"
         class="flex flex-col gap-1.5"
       >
-        <label class="text-xs font-medium text-surface-200">
+        <label class="text-caption font-medium text-fg-default">
           JSON body path
         </label>
         <div class="relative">
           <InputText
             v-model="jsonBodyPath"
-            class="w-full text-sm pr-9"
+            class="w-full text-caption pr-9"
             placeholder="e.g. $.data.user"
             autocomplete="off"
             @keyup.enter="submit"
@@ -142,41 +142,37 @@ const submit = () => {
           <button
             v-tooltip.left="'Pick a path from the JSON body'"
             type="button"
-            class="absolute right-0 top-0 bottom-0 w-9 flex items-center justify-center text-surface-400 hover:text-surface-100 hover:bg-surface-700/40 border-l border-surface-700/60 rounded-r-md transition-colors"
-            :class="{ 'text-secondary-400': treeOpen }"
+            class="absolute right-0 top-0 bottom-0 w-9 flex items-center justify-center text-fg-muted hover:text-fg-strong hover:bg-surface-hover border-l border-line-subtle/60 rounded-r-md transition-colors"
+            :class="{ 'text-fg-secondary': treeOpen }"
             @click="treeOpen = !treeOpen"
           >
-            <i class="fas fa-folder-tree text-xs" />
+            <i class="fas fa-folder-tree text-caption" />
           </button>
         </div>
 
-        <p v-if="jsonPathError" class="text-xs text-danger-300">
+        <p v-if="jsonPathError" class="text-caption text-fg-danger">
           {{ jsonPathError }}
         </p>
 
         <div
           v-if="treeOpen"
-          class="border border-surface-700/60 rounded-md bg-surface-900/40 overflow-hidden"
+          class="border border-line-subtle/60 rounded bg-surface-page/40 overflow-hidden"
         >
           <div
-            class="flex items-center justify-between px-2.5 py-1.5 border-b border-surface-700/60 bg-surface-800/40"
+            class="flex items-center justify-between px-2.5 py-1.5 border-b border-line-subtle/60 bg-surface-raised/40"
           >
-            <span
-              class="text-[11px] font-semibold uppercase tracking-wide text-surface-400"
-            >
+            <span class="text-caption font-bold uppercase text-fg-muted">
               Select JSON path
             </span>
             <button
               type="button"
-              class="w-5 h-5 flex items-center justify-center rounded text-surface-400 hover:text-surface-100 hover:bg-surface-700/50"
+              class="w-5 h-5 flex items-center justify-center rounded text-fg-muted hover:text-fg-strong hover:bg-surface-hover"
               @click="treeOpen = false"
             >
-              <i class="fas fa-xmark text-xs" />
+              <i class="fas fa-xmark text-caption" />
             </button>
           </div>
-          <div
-            class="font-mono text-[11px] leading-relaxed p-2 overflow-y-auto max-h-[240px]"
-          >
+          <div class="font-mono text-caption p-2 overflow-y-auto max-h-60">
             <JsonPathTree
               name="$"
               :value="bodyState.value"
@@ -194,7 +190,9 @@ const submit = () => {
         class="flex items-center gap-2 cursor-pointer"
       >
         <Checkbox v-model="cacheBusterParameter" binary />
-        <span class="text-xs text-surface-200">Add cache-buster parameter</span>
+        <span class="text-caption text-fg-default"
+          >Add cache-buster parameter</span
+        >
       </label>
     </div>
 
@@ -202,7 +200,7 @@ const submit = () => {
       <div class="flex items-center justify-end gap-2 w-full">
         <Button
           label="Cancel"
-          severity="secondary"
+          severity="contrast"
           outlined
           size="small"
           @click="store.cancel()"

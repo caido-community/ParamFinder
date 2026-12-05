@@ -28,9 +28,8 @@ import PageHeader from "@/shared/components/PageHeader.vue";
       </Card>
 
       <Card
-        class="flex-1 min-h-0 h-full"
+        class="flex-1 min-h-0 h-full flex flex-col"
         :pt="{
-          root: { style: 'display: flex; flex-direction: column;' },
           body: { class: 'flex-1 p-0 flex flex-col min-h-0' },
           content: { class: 'flex-1 min-h-0 overflow-auto' },
         }"

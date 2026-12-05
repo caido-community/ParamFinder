@@ -11,12 +11,12 @@ const { logs, logCount, canLoadMore, scrollRef, copy, loadMore } = useLogs();
 <template>
   <div class="flex flex-col min-h-0 flex-1 gap-2">
     <div class="flex items-center justify-between gap-3 shrink-0">
-      <h4 class="text-sm font-medium text-surface-300 leading-snug">
-        Logs <span class="text-surface-500">({{ logCount }})</span>
+      <h4 class="text-caption font-medium text-fg-subtle">
+        Logs <span class="text-fg-muted">({{ logCount }})</span>
       </h4>
       <button
         type="button"
-        class="text-sm text-surface-400 transition-colors hover:text-surface-100 disabled:opacity-40 disabled:pointer-events-none shrink-0"
+        class="text-caption text-fg-muted transition-colors hover:text-fg-strong disabled:opacity-40 disabled:pointer-events-none shrink-0"
         :disabled="logCount === 0"
         @click="copy"
       >
@@ -25,7 +25,7 @@ const { logs, logCount, canLoadMore, scrollRef, copy, loadMore } = useLogs();
     </div>
     <div
       ref="scrollRef"
-      class="flex flex-col flex-1 min-h-0 rounded-lg bg-surface-900 px-3 py-2 overflow-auto font-mono text-sm leading-relaxed text-surface-200 border border-surface-700 select-text"
+      class="flex flex-col flex-1 min-h-0 rounded bg-surface-page px-3 py-2 overflow-auto font-mono text-caption text-fg-default border border-line-subtle select-text"
     >
       <EmptyMessage v-if="logs.length === 0" icon="fas fa-terminal">
         No logs yet.
@@ -40,7 +40,7 @@ const { logs, logCount, canLoadMore, scrollRef, copy, loadMore } = useLogs();
       <button
         v-if="canLoadMore"
         type="button"
-        class="py-2 text-xs text-secondary-300 hover:text-secondary-200"
+        class="py-2 text-caption text-fg-secondary hover:text-fg-secondary-strong"
         @click="loadMore"
       >
         Load more logs

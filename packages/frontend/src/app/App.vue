@@ -51,14 +51,14 @@ onMounted(async () => {
     <MenuBar breakpoint="320px">
       <template #start>
         <div class="flex">
-          <div class="px-3 py-2 font-bold text-surface-100">ParamFinder</div>
+          <div class="px-3 py-2 font-bold text-fg-strong">ParamFinder</div>
           <div
             v-for="item in pages"
             :key="item"
-            class="px-3 py-2 cursor-pointer text-surface-300 rounded transition-all duration-200 ease-in-out"
+            class="px-3 py-2 cursor-pointer text-fg-subtle rounded transition-all duration-200 ease-in-out"
             :class="{
-              'bg-zinc-800/40': page === item,
-              'hover:bg-surface-800/40': page !== item,
+              'bg-surface-selected': page === item,
+              'hover:bg-surface-hover': page !== item,
             }"
             @mousedown="page = item"
           >

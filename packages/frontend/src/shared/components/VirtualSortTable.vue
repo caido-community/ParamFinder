@@ -72,12 +72,12 @@ const getCellText = (row: Row, column: VirtualSortColumn<Row>) => {
 const rowClass = (row: Row, index: number) => {
   const isSelected = selectedKey === getRowKey(row);
   return [
-    "cursor-pointer text-white/80",
+    "cursor-pointer text-fg-default",
     {
-      "bg-highlight": isSelected,
-      "bg-surface-800": index % 2 === 0 && !isSelected,
-      "bg-surface-900": index % 2 === 1 && !isSelected,
-      "hover:bg-surface-700/50": !isSelected,
+      "bg-surface-selected": isSelected,
+      "bg-surface-raised": index % 2 === 0 && !isSelected,
+      "bg-surface-page": index % 2 === 1 && !isSelected,
+      "hover:bg-surface-hover": !isSelected,
     },
   ];
 };
@@ -133,23 +133,23 @@ const virtualRows = computed(() => {
 
 <template>
   <div class="flex flex-1 flex-col min-h-0 overflow-x-auto">
-    <div class="table-header-gutter">
+    <div class="[scrollbar-gutter:stable] overflow-y-hidden">
       <table
         class="w-full border-spacing-0 border-separate table-fixed"
         :style="{ minWidth: `${tableMinWidth}px` }"
       >
-        <thead class="bg-surface-900">
-          <tr class="bg-surface-800/50 text-surface-0/50">
+        <thead class="bg-surface-page">
+          <tr class="bg-surface-raised/50 text-fg-muted">
             <th
               v-for="column in columns"
               :key="column.field"
-              class="font-semibold dark:font-normal leading-[normal] overflow-hidden text-ellipsis whitespace-nowrap text-left border-y-2 border-x-0 border-solid border-surface-900 py-[0.375rem] px-2 cursor-pointer hover:bg-surface-700/50"
+              class="font-regular overflow-hidden text-ellipsis whitespace-nowrap text-left border-y-2 border-x-0 border-solid border-surface-page py-1.25 px-2 cursor-pointer hover:bg-surface-hover"
               :style="{ width: `${column.width}px` }"
               @click="changeSort(column.field)"
             >
               <span class="flex items-center gap-2">
                 {{ column.label }}
-                <i :class="getSortIcon(column.field)" class="text-xs" />
+                <i :class="getSortIcon(column.field)" class="text-caption" />
               </span>
             </th>
           </tr>
@@ -160,7 +160,7 @@ const virtualRows = computed(() => {
     <div
       v-if="rows.length > 0"
       ref="scrollParent"
-      class="table-body-gutter flex-1 min-h-0 overflow-y-auto bg-surface-800"
+      class="table-body-gutter [scrollbar-gutter:stable] flex-1 min-h-0 overflow-y-auto bg-surface-raised"
       :style="{ minWidth: `${tableMinWidth}px` }"
       @scroll.passive="onScroll"
     >
@@ -175,7 +175,7 @@ const virtualRows = computed(() => {
           }"
         >
           <table
-            class="w-full border-spacing-0 border-separate table-fixed h-[30px]"
+            class="w-full border-spacing-0 border-separate table-fixed h-7.5"
             :style="{ minWidth: `${tableMinWidth}px` }"
           >
             <tbody>
@@ -186,7 +186,7 @@ const virtualRows = computed(() => {
                 <td
                   v-for="column in columns"
                   :key="`${getRowKey(virtualRow.row)}-${column.field}`"
-                  class="leading-[normal] overflow-hidden text-ellipsis whitespace-nowrap text-left border-0 py-[0.375rem] px-2"
+                  class="overflow-hidden text-ellipsis whitespace-nowrap text-left border-0 py-1.25 px-2"
                   :class="column.cellClass"
                   :style="{ width: `${column.width}px` }"
                 >
@@ -199,7 +199,7 @@ const virtualRows = computed(() => {
       </div>
       <div
         v-if="loading"
-        class="sticky bottom-0 py-2 text-center text-xs text-surface-400 bg-surface-900/90"
+        class="sticky bottom-0 py-2 text-center text-caption text-fg-muted bg-surface-page/90"
       >
         <i class="fas fa-spinner fa-spin mr-1" /> Loading more…
       </div>
@@ -210,14 +210,3 @@ const virtualRows = computed(() => {
     </EmptyMessage>
   </div>
 </template>
-
-<style scoped>
-.table-header-gutter,
-.table-body-gutter {
-  scrollbar-gutter: stable;
-}
-
-.table-header-gutter {
-  overflow-y: hidden;
-}
-</style>

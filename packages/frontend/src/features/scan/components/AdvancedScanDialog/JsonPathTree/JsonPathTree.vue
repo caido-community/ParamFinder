@@ -51,16 +51,16 @@ const childEntries = computed(() => {
 
 const valueDisplay = computed(() => {
   if (typeof value === "string") {
-    return { text: `"${value}"`, color: "text-orange-300" };
+    return { text: `"${value}"`, color: "text-syntax-string" };
   }
   if (typeof value === "number") {
-    return { text: String(value), color: "text-emerald-300" };
+    return { text: String(value), color: "text-syntax-number" };
   }
   if (typeof value === "boolean") {
-    return { text: String(value), color: "text-sky-400" };
+    return { text: String(value), color: "text-syntax-boolean" };
   }
   if (value === null) {
-    return { text: "null", color: "text-sky-400 italic opacity-80" };
+    return { text: "null", color: "text-syntax-constant italic opacity-80" };
   }
   return { text: "", color: "" };
 });
@@ -79,10 +79,10 @@ const handleSelect = () => {
 <template>
   <div class="w-full">
     <div
-      class="group flex items-center min-h-[20px] px-1 rounded-sm relative"
+      class="group flex items-center min-h-5 px-1 rounded relative"
       :class="
         isSelectable
-          ? 'hover:bg-surface-700/40 cursor-pointer'
+          ? 'hover:bg-surface-hover cursor-pointer'
           : 'cursor-default'
       "
       :style="{ paddingLeft: `${level * 12 + 4}px` }"
@@ -90,34 +90,34 @@ const handleSelect = () => {
     >
       <span
         v-if="isExpandable"
-        class="inline-flex items-center justify-center w-3 h-3 text-[9px] text-surface-400 hover:text-surface-100 shrink-0"
+        class="inline-flex items-center justify-center w-3 h-3 icon-marker text-fg-muted hover:text-fg-strong shrink-0"
         @click.stop="toggleExpanded"
       >
         <i :class="expanded ? 'fas fa-caret-down' : 'fas fa-caret-right'" />
       </span>
       <span v-else class="inline-block w-3 shrink-0" />
 
-      <span class="ml-1 text-sky-300 whitespace-nowrap">
+      <span class="ml-1 text-syntax-property whitespace-nowrap">
         {{ name }}<span v-if="!isArrayItem">:</span>
       </span>
 
       <span
         v-if="isExpandable"
-        class="ml-1 text-[10px] text-surface-500 opacity-70 whitespace-nowrap"
+        class="ml-1 text-caption text-fg-muted opacity-70 whitespace-nowrap"
       >
         {{ isArray ? "[]" : "{}" }}
       </span>
 
       <span
         v-else
-        class="ml-2 truncate max-w-[220px] opacity-90"
+        class="ml-2 truncate max-w-55 opacity-90"
         :class="valueDisplay.color"
       >
         {{ valueDisplay.text }}
       </span>
 
       <span
-        class="ml-auto pl-2 text-[10px] text-sky-400/80 bg-sky-500/10 px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap"
+        class="ml-auto pl-2 text-caption text-fg-info bg-surface-info px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap"
       >
         {{ path }}
       </span>

@@ -23,6 +23,6 @@
   },
   "dependencies": {
     "@paramfinder/engine": "workspace:*",
-    "commander": "^14.0.3"
+    "commander": "14.0.3"
   }
 }
